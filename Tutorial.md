@@ -416,7 +416,7 @@ We can now see that 30538 reads were discarded (`length_excluded_reads`).
 
 ```
 {
-    "version": "0.2.0",
+    "version": "1.0.0",
     "command": "pyquest -o LibDep200 -s LibDep200 --min-length 200 -l DDX3XE2sg1_pyquest.trimmed.tsv Plasmid_sg1_Rep1_E2_R1.trimmed.fq.gz",
     "sample_name": "LibDep200",
     "input_reads": 271080,
@@ -427,16 +427,18 @@ We can now see that 30538 reads were discarded (`length_excluded_reads`).
     "ambiguous_nt_reads": 126,
     "masked_reads": 0,
     "mapped_to_template_reads": 182710,
-    "mean_count_per_template": 404.23,
-    "median_count_per_template": 392.0,
+    "mean_count_per_template": 438.15,
+    "median_count_per_template": 401.0,
     "multimap_reads": 0,
     "unmapped_reads": 57715,
     "total_templates": 452,
-    "zero_count_templates": 37,
-    "low_count_templates_lt_15": 1,
-    "low_count_templates_lt_30": 1,
+    "total_unique_templates": 452,
+    "length_excluded_templates": 35,
+    "zero_count_templates": 2,
+    "low_count_templates_lt_15": 3,
+    "low_count_templates_lt_30": 3,
     "low_count_templates_user": null,
-    "gini_coefficient": 0.23
+    "gini_coefficient": 0.17
 }
 ```
 
