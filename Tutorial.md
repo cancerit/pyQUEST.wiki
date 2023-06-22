@@ -243,7 +243,7 @@ Read sequence abundances are found in four columns:
 
 ```
 ##Command: pyquest -o LibIndep -s LibIndep Plasmid_sg1_Rep1_E2_R1.trimmed.fq.gz
-##Version: 0.2.0
+##Version: 1.0.0
 #SEQUENCE       LENGTH  COUNT
 AACTCTCCAGATAATCAGAGTGGAGGAAGTACAGCCAGCAGTAAGTACAACATCTTGTGGGTTTATTGAATATTAGAGCTTAACATCTTAAGATTTCATTGGGCTTAT    108     1
 AATCAGAGTGGAGGAAGTACAGCCAGCAGTAAGTACAACATCTTGTGGGTTTATTGAATATTAGAGCTTAACATCTTAAGATTTCATTGGGCTTAT        96      1
@@ -259,7 +259,7 @@ Which gives:
 
 ```
 {
-    "version": "0.2.0",
+    "version": "1.0.0",
     "command": "pyquest -o LibIndep -s LibIndep Plasmid_sg1_Rep1_E2_R1.trimmed.fq.gz",
     "sample_name": "LibIndep",
     "input_reads": 271080,
@@ -288,11 +288,11 @@ If we look at the statistics:
 python -m json.tool LibIndep30.stats.json
 ```
 
-We can now see that 132 reads were discarded, 126 which contained ambiguous characters (e.g. Ns) and 6 reads which were shorted than 30nt.
+We can now see that 132 reads were discarded, 126 which contained ambiguous characters (e.g. Ns) and 6 reads which were shorted than 30 nt.
 
 ```
 {
-    "version": "0.2.0",
+    "version": "1.0.0",
     "command": "pyquest -o LibIndep30 -s LibIndep30 --min-length 30 Plasmid_sg1_Rep1_E2_R1.trimmed.fq.gz",
     "sample_name": "LibIndep30",
     "input_reads": 271080,
@@ -317,7 +317,7 @@ Here, we provide the trimmed DDX3X exon 2 guide 1 library we prepared earlier to
 pyquest -o LibDep -s LibDep -l DDX3XE2sg1_pyquest.trimmed.tsv Plasmid_sg1_Rep1_E2_R1.trimmed.fq.gz
 ```
 
-This time, pyQUEST takes a little longer to run (but still less than 10 seconds) and produces three files:
+This time, pyQUEST takes a little longer to run (but still less than 10-15 seconds) and produces three files:
 
 * `LibDep.query_counts.tsv.gz` - abundance of each unique read sequence
 * `LibDep.lib_counts.tsv.gz` - abundance of each library sequence
@@ -336,18 +336,19 @@ Library sequence abundances are found in four columns:
 * **ID** the unique identifier for the library sequence 
 * **NAME** the name of the of the library sequence
 * **SEQUENCE** the library sequence
+* **LENGTH** the length of the oligo template sequence
 * **COUNT** the number of times the library sequence was found in the input read file (derived from the library-independent counts)
 * **UNIQUE** whether the sequence is unique to the library (1 = unique, 0 = not unique)
 * **SAMPLE** the name of the sample
 
 ```
 ##Command: pyquest -o LibDep -s LibDep -l DDX3XE2sg1_pyquest.trimmed.tsv Plasmid_sg1_Rep1_E2_R1.trimmed.fq.gz
-##Version: 0.2.0
-#ID     NAME    SEQUENCE        COUNT   UNIQUE  SAMPLE
-DDX3XE3sg1.exon_Change_position_41339039_to_GtoGGCmutant        DDX3XE3sg1.exon_Change_position_41339039_to_GtoGGCmutant        AATGATACGGCGACCACCGAGTAATCAGATTGGAAGGCTGGAGATTTTAATTTCCCAGAACCATTTTTTAGTAACAGAAATTTAAATGGGAAGGTTTTTTGGCATTTAATTAATTTTATATATATATATATTTTTTTAGAAGGGCGCGCTATATTCCTCCTCATTTAAGAAACCGAGAAGCTACTAAAGGTAGGTCCTCACAAGTAACTTCGTAGGTCTATTTTTTGCCTCCTTTAGAAGTTAGTAAAGCCTAAGGAAAACCAGGCATTTGGGTCGTATGCCGTCTTCTGCTTG  0       1       LibDep
-DDX3XE3sg1.3intron_Change_position_41339084_to_A        DDX3XE3sg1.3intron_Change_position_41339084_to_A        AATGATACGGCGACCACCGAGTAATCAGATTGGAAGGCTGGAGATTTTAATTTCCCAGAACCATTTTTTAGTAACAGAAATTTAAATGGGAAGGTTTTTTGGCATTTAATTAATTTTATATATATATATATTTTTTTAGAAGGGCGCTATATTCCTCCTCATTTAAGAAACCGAGAAGCTACTAAAGATAGGTCCTCACAAGTAACTTCGTAGGTCTATTTTTTGCCTCCTTTAGAAGTTAGTAAAGCCTAAGGAAAACCAGGCATTTGGGTCGTATGCCGTCTTCTGCTTG    0       1       LibDep
-DDX3XE2sg1.5intron_Change_position_41337383_to_A        DDX3XE2sg1.5intron_Change_position_41337383_to_A        CTAGAGGGCAGGACTAGTTTTCTCTTAATGTAGTATTTGAGCACATGGGGAGCTAACCATCTCACTCTCTTCTAGTTTGCTGGTCTAGACCTGAACTCTTCAGATAATCAGAGTGGAGGAAGTACAGCCAGCAGTAAGTACAACATCTTGTGGGTTTATTGAATATTAGAGCTTAACATCTTAAGATTTCATTGGGCTTAT       648     1      LibDep
-DDX3XE2sg1.5intron_Change_position_41337383_to_C        DDX3XE2sg1.5intron_Change_position_41337383_to_C        CTAGAGGGCAGGACTAGTTTTCTCTTAATGTAGTATTTGAGCACATGGGGCGCTAACCATCTCACTCTCTTCTAGTTTGCTGGTCTAGACCTGAACTCTTCAGATAATCAGAGTGGAGGAAGTACAGCCAGCAGTAAGTACAACATCTTGTGGGTTTATTGAATATTAGAGCTTAACATCTTAAGATTTCATTGGGCTTAT       334     1      LibDep
+##Version: 1.0.0
+#ID     NAME    SEQUENCE        LENGTH  COUNT   UNIQUE  SAMPLE
+DDX3XE2sg1.3intron_Change_position_41337466_to_A        DDX3XE2sg1.3intron_Change_position_41337466_to_A        CTAGAGGGCAGGACTAGTTTTCTCTTAATGTAGTATTTGAGCACATGGGGTGCTAACCATCTCACTCTCTTCTAGTTTGCTGGTCTAGACCTGAACTCTTCAGATAATCAGAGTGGAGGAAGTACAGCCAGCAATAAGTACAACATCTTGTGGGTTTATTGAATATTAGAGCTTAACATCTTAAGATTTCATTGGGCTTAT     201     246  1LibDep
+DDX3XE2sg1.3intron_Change_position_41337466_to_T        DDX3XE2sg1.3intron_Change_position_41337466_to_T        CTAGAGGGCAGGACTAGTTTTCTCTTAATGTAGTATTTGAGCACATGGGGTGCTAACCATCTCACTCTCTTCTAGTTTGCTGGTCTAGACCTGAACTCTTCAGATAATCAGAGTGGAGGAAGTACAGCCAGCATTAAGTACAACATCTTGTGGGTTTATTGAATATTAGAGCTTAACATCTTAAGATTTCATTGGGCTTAT     201     618  1LibDep
+DDX3XE2sg1.3intron_Change_position_41337466_to_C        DDX3XE2sg1.3intron_Change_position_41337466_to_C        CTAGAGGGCAGGACTAGTTTTCTCTTAATGTAGTATTTGAGCACATGGGGTGCTAACCATCTCACTCTCTTCTAGTTTGCTGGTCTAGACCTGAACTCTTCAGATAATCAGAGTGGAGGAAGTACAGCCAGCACTAAGTACAACATCTTGTGGGTTTATTGAATATTAGAGCTTAACATCTTAAGATTTCATTGGGCTTAT     201     419  1LibDep
+DDX3XE2sg1.3intron_Change_position_41337467_to_A        DDX3XE2sg1.3intron_Change_position_41337467_to_A        CTAGAGGGCAGGACTAGTTTTCTCTTAATGTAGTATTTGAGCACATGGGGTGCTAACCATCTCACTCTCTTCTAGTTTGCTGGTCTAGACCTGAACTCTTCAGATAATCAGAGTGGAGGAAGTACAGCCAGCAGAAAGTACAACATCTTGTGGGTTTATTGAATATTAGAGCTTAACATCTTAAGATTTCATTGGGCTTAT     201     425  1LibDep
 ```
 
 Here we can see that the sequence corresponding to the library template *DDX3XE2sg1.5intron_Change_position_41337383_to_C* was found 334 times in our read sequences.
@@ -362,7 +363,7 @@ Which gives:
 
 ```
 {
-    "version": "0.2.0",
+    "version": "1.0.0",
     "command": "pyquest -o LibDep -s LibDep -l DDX3XE2sg1_pyquest.trimmed.tsv Plasmid_sg1_Rep1_E2_R1.trimmed.fq.gz",
     "sample_name": "LibDep",
     "input_reads": 271080,
@@ -378,9 +379,11 @@ Which gives:
     "multimap_reads": 0,
     "unmapped_reads": 72686,
     "total_templates": 452,
+    "total_unique_templates": 452,
+    "length_excluded_templates": 0,
     "zero_count_templates": 2,
-    "low_count_templates_lt_15": 1,
-    "low_count_templates_lt_30": 1,
+    "low_count_templates_lt_15": 3,
+    "low_count_templates_lt_30": 3,
     "low_count_templates_user": null,
     "gini_coefficient": 0.17
 }
@@ -402,13 +405,8 @@ Notice the warning which tells us 35 unique library sequences were below our min
 WARNING: 35 unique library sequences are below the minimum length (200)!
 ```
 
-We can tell this should correspond to 30538 reads (the sum of the abundances of library sequences < 200nt):
+If we look at the statistics, we can tell this corresponds to 30538 reads (the sum of the abundances of library sequences < 200nt):
 
-```
-zcat LibDep200.query_counts.tsv.gz | awk -F"\t" 'NR > 3 && $2 < 200 {i+=$3} END {print i}'
-```
-
-If we look at the statistics:
 
 ```
 python -m json.tool LibDep200.stats.json
