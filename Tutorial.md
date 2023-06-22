@@ -9,6 +9,8 @@ pyQUEST has three primary functions:
 
 This tutorial aims to walk the user through quantification with pyQUEST using data from a [published SGE experiment](https://www.medrxiv.org/content/10.1101/2022.06.10.22276179v1).
 
+***Note: this tutorial was tested using Python version 3.11.2.***
+
 ***
 
 # Tutorial overview
