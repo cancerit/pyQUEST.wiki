@@ -31,7 +31,7 @@ First, we clone the repository and change into the directory:
 
 ```
 git clone https://github.com/cancerit/pyQUEST.git
-cd sge-crispr-quant
+cd pyQUEST
 ```
 
 Next, we create a Python virtual environment and activate it (see [here](https://docs.python-guide.org/dev/virtualenvs/) for more information):
